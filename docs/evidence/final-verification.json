@@ -1,0 +1,20 @@
+{
+  "verified_at": "2026-10-01T17:00:00+03:00",
+  "package": "WEONDU Servis v1.5 FINAL HANDOFF",
+  "commands": {
+    "npm ci": "PASS (48 packages installed from lockfile)",
+    "npm run typecheck": "PASS",
+    "npm run check:syntax": "PASS",
+    "npm test": "PASS (31/31)",
+    "npm run build": "PASS (36 routes)",
+    "npm run test:http": "PASS (27/27)",
+    "Chromium production UI audit": "PASS (13/13)",
+    "npm audit --audit-level=high": "PASS (0 vulnerabilities)",
+    "production npm run check:env with non-secret fixtures": "PASS"
+  },
+  "not_run_without_external_credentials": [
+    "tests/live-supabase.mjs against disposable Supabase",
+    "real SMTP delivery",
+    "optional AI/SMS/payment/cargo providers"
+  ]
+}

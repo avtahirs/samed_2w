@@ -1,0 +1,120 @@
+{
+  "runtime": "Next.js production server; anonymous HTTP requests; dummy local Supabase URL, no real GoTrue session",
+  "results": [
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/kirala",
+      "status": 200
+    },
+    {
+      "route": "/api/health",
+      "status": 200
+    },
+    {
+      "route": "/auth/login",
+      "status": 200
+    },
+    {
+      "route": "/auth/signup",
+      "status": 200
+    },
+    {
+      "route": "/auth/forgot-password",
+      "status": 200
+    },
+    {
+      "route": "/legal/privacy",
+      "status": 200
+    },
+    {
+      "route": "/legal/terms",
+      "status": 200
+    },
+    {
+      "route": "/legal/provider",
+      "status": 200
+    },
+    {
+      "route": "/legal/warranty",
+      "status": 200
+    },
+    {
+      "route": "/manifest.webmanifest",
+      "status": 200
+    },
+    {
+      "route": "/register-sw.js",
+      "status": 200
+    },
+    {
+      "route": "/sw.js",
+      "status": 200
+    },
+    {
+      "route": "/dashboard",
+      "status": 307,
+      "location": "/auth/login"
+    },
+    {
+      "route": "/onboarding",
+      "status": 307,
+      "location": "/auth/login"
+    },
+    {
+      "route": "/customer/requests",
+      "status": 307,
+      "location": "/auth/login"
+    },
+    {
+      "route": "/provider/jobs",
+      "status": 307,
+      "location": "/auth/login"
+    },
+    {
+      "route": "/admin/users",
+      "status": 307,
+      "location": "/auth/login"
+    },
+    {
+      "route": "/auth/update-password",
+      "status": 307,
+      "location": "/auth/login"
+    },
+    {
+      "route": "/auth/mfa",
+      "status": 307,
+      "location": "/auth/login"
+    },
+    {
+      "route": "callback //evil.test",
+      "status": 307
+    },
+    {
+      "route": "callback /\\evil.test",
+      "status": 307
+    },
+    {
+      "route": "callback https://evil.test",
+      "status": 307
+    },
+    {
+      "route": "REAL server action: provider terms rejection before auth call",
+      "status": 303
+    },
+    {
+      "route": "REAL server action parser accepts >1 MB multipart (no Storage operation)",
+      "status": 303
+    },
+    {
+      "route": "REAL server action validation returns visible form error",
+      "status": 200
+    },
+    {
+      "route": "AI disabled/unauthenticated",
+      "status": 503
+    }
+  ]
+}

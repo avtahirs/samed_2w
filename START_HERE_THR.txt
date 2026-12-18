@@ -1,0 +1,9 @@
+WEONDU SERVİS v1.5 — NİHAİ YAZILIMCI TESLİMİ
+
+Ana marka: WEONDU
+Aktif modül: WEONDU Servis
+Planlanan modüller: WEONDU Kirala, WEONDU Görev, WEONDU Numune, WEONDU Tasfiye
+
+Bu paket; düzeltilmiş uygulama kodunu, yedi sıralı migration dosyasını, güvenlik testlerini ve teslim raporlarını içerir. Eski çevrimdışı demo ve RH ikonları paketten çıkarılmıştır. Onaylı gerçek WEONDU logo dosyası bulunmadığı için arayüzde yalnız metin markası vardır.
+
+Yazılımcı önce DEVELOPER_HANDOFF.md dosyasını okumalıdır.

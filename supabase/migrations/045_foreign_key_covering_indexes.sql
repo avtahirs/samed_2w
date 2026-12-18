@@ -1,0 +1,47 @@
+-- WEONDU production performance hardening — cover foreign-key access paths
+begin;
+
+create index if not exists idx_business_products_category_id on public.business_products(category_id);
+create index if not exists idx_company_capability_passports_created_by on public.company_capability_passports(created_by);
+create index if not exists idx_company_capability_passports_updated_by on public.company_capability_passports(updated_by);
+create index if not exists idx_company_verification_records_created_by on public.company_verification_records(created_by);
+create index if not exists idx_content_posts_company_id on public.content_posts(company_id);
+create index if not exists idx_content_posts_related_job_id on public.content_posts(related_job_id);
+create index if not exists idx_content_posts_related_market_post_id on public.content_posts(related_market_post_id);
+create index if not exists idx_content_saves_post_id on public.content_saves(post_id);
+create index if not exists idx_job_application_events_actor_id on public.job_application_events(actor_id);
+create index if not exists idx_job_postings_created_by on public.job_postings(created_by);
+create index if not exists idx_market_accepted_terms_accepted_by on public.market_accepted_terms(accepted_by);
+create index if not exists idx_market_accepted_terms_owner_company_id on public.market_accepted_terms(owner_company_id);
+create index if not exists idx_market_bafo_requests_requested_by on public.market_bafo_requests(requested_by);
+create index if not exists idx_market_offer_revisions_submitted_by on public.market_offer_revisions(submitted_by);
+create index if not exists idx_market_posts_operation_id_company_id_module_code on public.market_posts(operation_id,company_id,module_code);
+create index if not exists idx_market_posts_created_by on public.market_posts(created_by);
+create index if not exists idx_market_posts_module_code on public.market_posts(module_code);
+create index if not exists idx_market_responses_created_by on public.market_responses(created_by);
+create index if not exists idx_pilot_invites_created_by on public.pilot_invites(created_by);
+create index if not exists idx_rental_requests_operation_id_company_id_module_code on public.rental_requests(operation_id,company_id,module_code);
+create index if not exists idx_rental_requests_accepted_provider_id on public.rental_requests(accepted_provider_id);
+create index if not exists idx_rental_requests_created_by on public.rental_requests(created_by);
+create index if not exists idx_rental_requests_module_code on public.rental_requests(module_code);
+create index if not exists idx_saved_searches_created_by on public.saved_searches(created_by);
+create index if not exists idx_sourcing_projects_created_by on public.sourcing_projects(created_by);
+create index if not exists idx_sourcing_projects_source_post_id on public.sourcing_projects(source_post_id);
+create index if not exists idx_sourcing_shortlist_created_by on public.sourcing_shortlist(created_by);
+create index if not exists idx_transaction_performance_cards_created_by on public.transaction_performance_cards(created_by);
+create index if not exists idx_transaction_performance_cards_evaluator_company_id on public.transaction_performance_cards(evaluator_company_id);
+create index if not exists idx_transaction_room_documents_company_id on public.transaction_room_documents(company_id);
+create index if not exists idx_transaction_room_documents_uploaded_by on public.transaction_room_documents(uploaded_by);
+create index if not exists idx_transaction_room_notes_company_id on public.transaction_room_notes(company_id);
+create index if not exists idx_transaction_room_notes_created_by on public.transaction_room_notes(created_by);
+create index if not exists idx_transaction_room_steps_counterparty_confirmed_by on public.transaction_room_steps(counterparty_confirmed_by);
+create index if not exists idx_transaction_room_steps_owner_confirmed_by on public.transaction_room_steps(owner_confirmed_by);
+create index if not exists idx_transaction_rooms_module_code on public.transaction_rooms(module_code);
+create index if not exists idx_transfer_listings_approved_by on public.transfer_listings(approved_by);
+create index if not exists idx_transfer_listings_created_by on public.transfer_listings(created_by);
+create index if not exists idx_transfer_listings_module_code on public.transfer_listings(module_code);
+create index if not exists idx_transfer_listings_operation_id_company_id_module_code on public.transfer_listings(operation_id,company_id,module_code);
+create index if not exists idx_transfer_media_uploaded_by on public.transfer_media(uploaded_by);
+create index if not exists idx_transfer_offers_created_by on public.transfer_offers(created_by);
+
+commit;

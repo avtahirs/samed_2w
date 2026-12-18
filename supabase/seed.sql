@@ -1,0 +1,5 @@
+-- Optional demo seed after you create real auth users and companies.
+-- Use the app UI for user creation; then mark one profile as admin manually:
+-- update public.profiles set role='admin' where id='<AUTH_USER_UUID>';
+-- For a provider, populate capabilities, then verify it:
+-- update public.service_providers set verification_status='verified', brands=array['Siemens','ABB','Schneider'], device_categories=array['Servo Drive','Inverter / VFD','PLC','HMI'], cities=array['İstanbul','Kocaeli','Bursa'], express_service=true, platform_score=90 where id='<PROVIDER_UUID>';

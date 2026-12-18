@@ -1,0 +1,46 @@
+name: WEONDU Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_APP_URL: https://www.weondu.com
+      NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_dummy_key_for_ci
+      NEXT_PUBLIC_LEGAL_OPERATOR_NAME: WEONDU
+      NEXT_PUBLIC_LEGAL_OPERATOR_ADDRESS: CI
+      NEXT_PUBLIC_LEGAL_OPERATOR_REGISTRY: CI
+      NEXT_PUBLIC_LEGAL_CONTACT: ci@example.test
+      FEATURE_AI_OCR: "false"
+      PAYMENTS_MODE: manual
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.18.0"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Environment contract
+        run: npm run check:env
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Syntax checks
+        run: npm run check:syntax
+      - name: Application tests
+        run: npm test
+      - name: Production build
+        run: npm run build
+      - name: HTTP smoke
+        run: npm run test:http

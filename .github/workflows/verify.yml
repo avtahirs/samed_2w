@@ -1,0 +1,31 @@
+name: WEONDU Core checks
+on: [push, pull_request]
+concurrency:
+  group: weondu-verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    name: Full Quality and Release Acceptance
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_APP_URL: 'http://127.0.0.1:3000'
+      NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:59999'
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'ci-smoke-placeholder'
+      FEATURE_AI_OCR: 'false'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check:env
+      - run: npm run typecheck
+      - run: npm run check:syntax
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - run: npm run test:http
+      - run: npm audit --audit-level=high

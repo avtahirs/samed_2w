@@ -1,0 +1,28 @@
+# V17: Register the existing Clean isolated visual workflow on GitHub's default branch.
+# This file is deliberately inert on main. The full isolated-db-rebuild.yml
+# lives on rebuild/faz1-clean and is executed only when that ref is selected.
+name: Isolated Database Rebuild
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_http:
+        description: 'Optional real local Next.js API and TLS/CSRF smoke (no Chromium)'
+        type: boolean
+        required: false
+        default: false
+      visual_review:
+        description: 'Optional signed-in Chromium and visual acceptance; not a routine development gate'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  register-only:
+    if: ${{ github.ref != 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Use rebuild/faz1-clean to execute the isolated visual acceptance workflow.'

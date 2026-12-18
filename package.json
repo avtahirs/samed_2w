@@ -1,0 +1,38 @@
+{
+  "name": "weondu-core",
+  "version": "1.5.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test tests/database.test.mjs tests/security.test.mjs tests/architecture.test.mjs tests/design-system.test.mjs tests/competitive-features.test.mjs tests/smart-opportunity-alerts.test.mjs tests/trade-data-layer.test.mjs tests/transaction-milestone-engine.test.mjs tests/internal-approval-chain.test.mjs tests/transaction-trust-gate.test.mjs tests/company-role-permission-matrix.test.mjs tests/corporate-transaction-policy-engine.test.mjs tests/financial-authority-matrix.test.mjs tests/company-center-one-page.test.mjs tests/delegation-four-eyes.test.mjs tests/smarttag-lite.test.mjs tests/sourcing-project-permissions.test.mjs tests/market-joint-offer.test.mjs tests/connect-lite.test.mjs tests/external-payment-status.test.mjs tests/transaction-result-evidence-levels.test.mjs tests/work-company-permissions.test.mjs tests/commercial-property-gate.test.mjs tests/phase1-navigation-cleanup.test.mjs tests/pricing.test.mjs tests/credit-billing-engine.test.mjs tests/admin-management-center.test.mjs tests/admin-pricing-variables.test.mjs tests/admin-runtime-settings.test.mjs tests/admin-reporting-messaging.test.mjs tests/platform-admin-delegation.test.mjs tests/admin-ui-permission-gates.test.mjs tests/advertising-engine.test.mjs tests/system-queue.test.mjs tests/critical-operation-idempotency.test.mjs tests/system-health-banner.test.mjs tests/wallet-payment-checkout.test.mjs tests/content-explore-feed.test.mjs tests/user-personalization.test.mjs tests/moderation-engine.test.mjs tests/work-video-media.test.mjs tests/camera-video-capture.test.mjs tests/contextual-help.test.mjs tests/campaign-incentive-engine.test.mjs tests/i18n.test.mjs tests/account-identity.test.mjs tests/trust-reputation-network.test.mjs tests/weondu-public-identity.test.mjs tests/profile-media.test.mjs tests/inline-identity-media.test.mjs tests/billing-tax-engine.test.mjs",
+    "test:http": "node tests/http-smoke.mjs",
+    "test:live": "node tests/live-supabase.mjs",
+    "test:browser": "playwright test",
+    "check:env": "node scripts/check-env.mjs",
+    "check:syntax": "node scripts/check-syntax.mjs && node --check tests/live-supabase.mjs",
+    "verify:package": "node scripts/check-package.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.117.1",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.8",
+    "@playwright/test": "1.63.0",
+    "@types/node": "26.6.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "6.0.2"
+  },
+  "type": "module"
+}

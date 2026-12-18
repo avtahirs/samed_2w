@@ -1,0 +1,23 @@
+{
+  "runtime": "Next.js production + HeadlessChrome/92.0.4512.0",
+  "viewportChecks": [
+    "desktop",
+    "390x844"
+  ],
+  "authenticatedRoleUI": "requires disposable Supabase credentials; role authorization is covered by PostgreSQL/RLS suite",
+  "results": [
+    "desktop home, WEONDU text brand, three correct actions, security headers",
+    "Kirala reserved route has no Servis or rental submission form",
+    "legal page /legal/privacy",
+    "legal page /legal/terms",
+    "legal page /legal/provider",
+    "legal page /legal/warranty",
+    "anonymous guard /customer/requests",
+    "anonymous guard /provider/jobs",
+    "anonymous guard /admin/users",
+    "real hydrated provider signup form rejects missing provider terms before API call",
+    "callback open redirect blocked in browser",
+    "390px responsive signup has no horizontal overflow and controls are touch-sized",
+    "service worker registers from /sw.js"
+  ]
+}
